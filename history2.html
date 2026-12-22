@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古蹟有型，旅行有你/妳 — History of Taichung</title>
+  <meta name="description" content="自由選擇直接閱讀台中古蹟導覽與交通地圖，或挑戰各站 3 道建築線索題收集徽章。" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 復古襯線體與清晰無襯線體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: 'var(--bg-paper)',
+            paperDark: 'var(--bg-paper-dark)',
+            brick: 'var(--color-brick)',
+            brickDark: 'var(--color-brick-dark)',
+            umber: 'var(--text-umber)',
+            vintageGold: 'var(--color-gold)',
+            sage: 'var(--color-sage)',
+            sageLight: 'var(--bg-sage-light)',
+            brickLight: 'var(--bg-brick-light)'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 日覽（復古紙張色系）與夜覽（深色閱讀模式）CSS 變數 */
+    :root {
+      --bg-paper: #F7F3E9;
+      --bg-paper-dark: #ECE4D2;
+      --color-brick: #9E4738;
+      --color-brick-dark: #7E3529;
+      --text-umber: #3B2F2F;
+      --color-gold: #C69C6D;
+      --color-sage: #3D5A45;
+      --bg-sage-light: #E7EFE9;
+      --bg-brick-light: #F9ECE9;
+      --dot-color: rgba(59, 47, 47, 0.045);
+      --header-bg: rgba(247, 243, 233, 0.94);
+    }
+
+    html.dark-mode {
+      --bg-paper: #1E1A18;
+      --bg-paper-dark: #2B2522;
+      --color-brick: #D46F5E;
+      --color-brick-dark: #B85848;
+      --text-umber: #F2EAE0;
+      --color-gold: #D1AE7C;
+      --color-sage: #7BA686;
+      --bg-sage-light: rgba(123, 166, 134, 0.16);
+      --bg-brick-light: rgba(212, 111, 94, 0.16);
+      --dot-color: rgba(242, 234, 224, 0.035);
+      --header-bg: rgba(30, 26, 24, 0.94);
+    }
+
+    /* 字體放大模式 (A+) */
+    html.font-large {
+      font-size: 18px;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-umber);
+      background-image:
+        radial-gradient(var(--dot-color) 1px, transparent 0),
+        linear-gradient(180deg, rgba(198, 156, 109, 0.08) 0%, transparent 280px);
+      background-size: 24px 24px, 100% 100%;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 頂部導覽列 */
+    .site-header {
+      background-color: var(--header-bg);
+    }
+
+    /* 復古雙線邊框 */
+    .vintage-frame {
+      border: 1px solid rgba(198, 156, 109, 0.6);
+      box-shadow:
+        inset 0 0 0 4px var(--bg-paper),
+        inset 0 0 0 5px rgba(198, 156, 109, 0.35),
+        0 12px 30px -14px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 卡片懸停效果 */
+    .site-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .site-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.28);
+      border-color: var(--color-gold);
+    }
+
+    /* 時間軸節點懸停 */
+    .timeline-node {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .timeline-node:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-brick);
+    }
+
+    /* 淡入動畫 */
+    .fade-in {
+      animation: fadeIn 0.32s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 選項互動 */
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--bg-paper-dark);
+      border-color: var(--color-brick);
+      transform: translateX(3px);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* 進度條動畫 */
+    .progress-fill {
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 復古郵戳徽章 */
+    .stamp-badge {
+      border: 2px dashed currentColor;
+      transform: rotate(-4deg);
+    }
+
+    /* 夜覽模式下微調 SVG 底色對比 */
+    html.dark-mode .svg-stage {
+      filter: brightness(0.92);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col antialiased selection:bg-vintageGold/30">
+
+  <!-- ==================== 頂部導覽列 & UX 輔助工具列 ==================== -->
+  <header class="site-header sticky top-0 z-30 backdrop-blur border-b border-vintageGold/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[64px] py-2 flex items-center justify-between gap-2">
+      <!-- 品牌 Logo（返回首頁） -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-9 h-9 rounded-full bg-brick text-[#F7F3E9] flex items-center justify-center font-serif font-bold text-base shadow-sm group-hover:bg-brickDark transition shrink-0">
+          中
+        </span>
+        <div class="hidden xs:block sm:block">
+          <div class="font-serif font-bold text-sm sm:text-base tracking-wide text-umber leading-tight">古蹟有型，旅行有你/妳</div>
+          <div class="text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-vintageGold font-medium">History of Taichung</div>
+        </div>
+      </button>
+
+      <!-- 右上角 UX 工具列 -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- 背景音樂開關 -->
+        <button id="bgmToggleBtn" type="button" aria-pressed="false" title="切換復古背景音樂"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-paperDark border border-vintageGold/45 text-xs font-medium text-umber hover:border-brick transition">
+          <svg id="bgmIconOff" class="w-4 h-4 opacity-75 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
+          </svg>
+          <svg id="bgmIconOn" class="hidden w-4 h-4 text-brick shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <span id="bgmLabel" class="hidden md:inline">音樂</span>
+        </button>
+
+        <!-- 字體大小切換 (A / A+) -->
+        <button id="fontSizeToggleBtn" type="button" aria-pressed="false" title="切換字體大小"
+          class="inline-flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-full bg-paperDark border border-vintageGold/45 text-xs font-bold text-umber hover:border-brick transition">
+          <span id="fontSizeLabel">A</span>
+        </button>
+
+        <!-- 夜覽 / 日覽模式切換 -->
+        <button id="themeToggleBtn" type="button" aria-pressed="false" title="切換日覽／夜覽模式"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-paperDark border border-vintageGold/45 text-xs font-medium text-umber hover:border-brick transition">
+          <svg id="themeIconMoon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="themeIconSun" class="hidden w-4 h-4 text-vintageGold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <span id="themeLabel" class="hidden md:inline">夜覽</span>
+        </button>
+
+        <!-- 徽章進度 -->
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paperDark border border-vintageGold/45 text-xs font-medium text-umber">
+          <svg class="w-3.5 h-3.5 text-vintageGold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span><strong id="navProgressCount" class="text-brick">0</strong>/4</span>
+        </div>
+
+        <!-- 返回首頁（內頁顯示） -->
+        <button id="navHomeBtn" type="button" class="hidden items-center gap-1 px-3 py-1.5 rounded-full border border-umber/30 text-xs font-medium text-umber hover:bg-umber hover:text-paper transition">
+          首頁
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ==================== 首頁視圖 ==================== -->
+    <section id="homeView" class="fade-in">
+      <!-- Hero 區塊 -->
+      <div class="vintage-frame bg-paper rounded-2xl p-6 sm:p-10 md:p-12 text-center mb-10 sm:mb-12 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-brick/10 border border-brick/25 text-brick text-xs font-medium tracking-[0.18em] mb-4">
+          自由探索 × 3 題建築線索挑戰
+        </div>
+        <h1 class="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-umber tracking-wide leading-tight mb-3">
+          古蹟有型，旅行有你/妳
+        </h1>
+        <p class="font-serif text-base sm:text-lg text-brick font-medium mb-4">
+          History of Taichung
+        </p>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base opacity-85 leading-relaxed mb-7">
+          無須先答題解鎖！你可以<strong class="text-sage">直接看資訊</strong>快速掌握歷史故事與交通地圖，也可以點選<strong class="text-brick">開始挑戰</strong>，一邊觀察建築細節、一邊收集專屬徽章。
+        </p>
+
+        <!-- 徽章收集進度條 -->
+        <div class="max-w-md mx-auto">
+          <div class="flex items-center justify-between text-xs opacity-80 mb-1.5">
+            <span class="font-medium">台中古蹟探索徽章進度</span>
+            <span id="heroProgressText" class="font-bold text-brick">已解鎖徽章 0 / 4</span>
+          </div>
+          <div class="w-full h-2.5 bg-paperDark rounded-full overflow-hidden border border-vintageGold/35">
+            <div id="heroProgressBar" class="progress-fill h-full bg-gradient-to-r from-brick to-vintageGold rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 標題列 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-umber">選擇想探索的台中古蹟</h2>
+          <p class="text-sm opacity-75 mt-1">每座古蹟皆提供「開始挑戰」與「直接看資訊」兩種體驗方式</p>
+        </div>
+        <button id="resetProgressBtn" type="button" class="self-start sm:self-auto text-xs opacity-70 hover:text-brick underline underline-offset-4 transition">
+          重置徽章紀錄
+        </button>
+      </div>
+
+      <!-- 四座古蹟卡片網格 -->
+      <div id="sitesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 mb-14"></div>
+
+      <!-- 古蹟歷史時間軸（Timeline） -->
+      <div class="vintage-frame bg-paper rounded-2xl p-6 sm:p-8 md:p-10">
+        <div class="text-center mb-8">
+          <span class="inline-block text-xs font-bold tracking-[0.22em] text-vintageGold uppercase mb-2">Historical Timeline</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-umber mb-2">古蹟歷史時間軸</h2>
+          <p class="text-sm opacity-75">點擊任一年代節點，即可直接跳轉至該座古蹟的詳細導覽與交通地圖</p>
+        </div>
+
+        <div class="relative">
+          <!-- 橫向軸線（桌面版顯示） -->
+          <div class="hidden md:block absolute top-6 left-10 right-10 h-0.5 bg-vintageGold/50" aria-hidden="true"></div>
+          <!-- 直向軸線（手機版顯示） -->
+          <div class="md:hidden absolute top-4 bottom-4 left-6 w-0.5 bg-vintageGold/50" aria-hidden="true"></div>
+
+          <div id="timelineContainer" class="grid grid-cols-1 md:grid-cols-4 gap-5 md:gap-4 relative z-10">
+            <!-- 由 JavaScript 動態渲染 4 個節點 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 互動挑戰視圖 (3 題) ==================== -->
+    <section id="quizView" class="hidden max-w-3xl mx-auto">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <button id="quizBackHomeBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium opacity-80 hover:text-brick transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          返回首頁
+        </button>
+
+        <button id="quizSkipToDetailBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-sage hover:underline underline-offset-4 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          先直接看資訊
+        </button>
+      </div>
+
+      <!-- 作答卡片 -->
+      <div id="quizCard" class="vintage-frame bg-paper rounded-2xl p-5 sm:p-8 md:p-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <p class="text-xs tracking-[0.2em] text-vintageGold font-bold uppercase mb-1">建築線索挑戰</p>
+            <h2 id="quizSiteTitle" class="font-serif font-bold text-2xl sm:text-3xl text-umber"></h2>
+          </div>
+          <div id="quizStepBadge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-brick text-[#F7F3E9] text-xs font-bold tracking-wider">
+            第 1 / 3 題
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-paperDark rounded-full overflow-hidden mb-7">
+          <div id="quizProgressBar" class="progress-fill h-full bg-brick rounded-full" style="width: 33.33%;"></div>
+        </div>
+        </div>
+
+        <div class="w-full h-2 bg-paperDark rounded-full overflow-hidden mb-7">
+          <div id="quizProgressBar" class="progress-fill h-full bg-brick rounded-full" style="width: 20%;"></div>
+        </div>
+
+        <div id="quizQuestionBody" class="fade-in">
+          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-sage bg-sageLight px-3 py-1 rounded-md mb-3">
+            <span id="quizClueTag">現場觀察線索</span>
+          </div>
+          <h3 id="quizQuestionText" class="font-serif font-bold text-lg sm:text-xl text-umber leading-relaxed mb-6"></h3>
+
+          <div id="quizOptions" class="space-y-3"></div>
+
+          <!-- 即時回饋 -->
+          <div id="quizFeedback" class="hidden mt-6 p-4 sm:p-5 rounded-xl border fade-in">
+            <div class="flex items-start gap-3">
+              <div id="feedbackIcon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[#F7F3E9] font-bold text-sm mt-0.5"></div>
+              <div class="flex-1">
+                <h4 id="feedbackTitle" class="font-serif font-bold text-base mb-1"></h4>
+                <p id="feedbackText" class="text-sm leading-relaxed opacity-90"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 flex justify-end">
+            <button id="quizNextBtn" type="button" class="hidden items-center gap-2 px-6 py-3 rounded-xl bg-brick hover:bg-brickDark text-[#F7F3E9] font-medium text-sm sm:text-base shadow-md transition">
+              <span id="quizNextBtnText">下一題</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 挑戰完成總結卡片 -->
+      <div id="quizSummaryCard" class="hidden vintage-frame bg-paper rounded-2xl p-6 sm:p-10 text-center fade-in">
+        <div class="inline-flex items-center justify-center mb-4">
+          <span class="stamp-badge px-4 py-1.5 text-xs sm:text-sm font-bold text-sage tracking-[0.2em]">
+            徽章已解鎖
+          </span>
+        </div>
+
+        <h2 id="summarySiteName" class="font-serif font-black text-3xl sm:text-4xl text-umber mb-2"></h2>
+        <p id="summaryRankText" class="font-serif text-lg font-bold text-brick mb-4"></p>
+
+        <div class="inline-flex items-baseline gap-1 px-6 py-3 rounded-2xl bg-paperDark border border-vintageGold/45 mb-6">
+          <span class="text-sm opacity-75 mr-1">本次得分</span>
+          <strong id="summaryScore" class="font-serif text-4xl font-black text-brick">0</strong>
+          <span class="text-lg font-bold opacity-70">/ 3</span>
+        </div>
+
+        <p id="summaryDesc" class="max-w-lg mx-auto text-sm sm:text-base opacity-85 leading-relaxed mb-8"></p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="summaryViewDetailBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-sage hover:opacity-90 text-[#F7F3E9] font-medium text-sm sm:text-base shadow-sm transition">
+            查看詳細導覽與地圖
+          </button>
+          <button id="summaryRetryBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-brick text-brick hover:bg-brick hover:text-[#F7F3E9] font-medium text-sm sm:text-base transition">
+            再挑戰一次
+          </button>
+          <button id="summaryShareBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brick hover:bg-brickDark text-[#F7F3E9] font-medium text-sm sm:text-base shadow-sm transition">
+            一鍵複製分享文案
+          </button>
+          <button id="summaryHomeBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-umber/30 text-umber hover:bg-paperDark font-medium text-sm sm:text-base transition">
+            返回首頁選其他站
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 古蹟詳細資訊與地圖視圖 ==================== -->
+    <section id="detailView" class="hidden">
+      <!-- 頂部操作列 -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <button id="detailBackHomeBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium opacity-80 hover:text-brick transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          返回首頁
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="detailStartQuizBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brick hover:bg-brickDark text-[#F7F3E9] text-xs sm:text-sm font-medium shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            去挑戰這座古蹟的線索題
+          </button>
+          <button id="detailShareBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage hover:opacity-90 text-[#F7F3E9] text-xs sm:text-sm font-medium shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            複製分享文案
+          </button>
+        </div>
+      </div>
+
+      <!-- 主視覺介紹卡片 -->
+      <div class="vintage-frame bg-paper rounded-2xl overflow-hidden mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div id="detailArtwork" class="svg-stage lg:col-span-5 min-h-[220px] sm:min-h-[260px] flex items-center justify-center p-6 border-b lg:border-b-0 lg:border-r border-vintageGold/30"></div>
+
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span id="detailBadgeStatus" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold"></span>
+              <span id="detailEraBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-paperDark border border-vintageGold/40 text-xs font-medium opacity-85"></span>
+            </div>
+
+            <h2 id="detailTitle" class="font-serif font-black text-3xl sm:text-4xl text-umber mb-1.5"></h2>
+            <p id="detailSubtitle" class="font-serif text-base font-bold text-brick mb-4"></p>
+            <p id="detailIntro" class="text-sm sm:text-base opacity-90 leading-relaxed mb-5"></p>
+
+            <div id="detailTags" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙欄：歷史建築亮點 + 周邊順遊與提醒 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 mb-8">
+        <div class="bg-paper rounded-2xl p-6 sm:p-7 border border-vintageGold/45 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-lg bg-brick text-[#F7F3E9] flex items-center justify-center font-serif font-bold text-sm">史</span>
+            <h3 class="font-serif font-bold text-xl text-umber">歷史沿革與建築亮點</h3>
+          </div>
+          <ul id="detailHighlights" class="space-y-3 text-sm sm:text-base opacity-90 leading-relaxed"></ul>
+        </div>
+
+        <div class="bg-paper rounded-2xl p-6 sm:p-7 border border-vintageGold/45 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-lg bg-sage text-[#F7F3E9] flex items-center justify-center font-serif font-bold text-sm">遊</span>
+            <h3 class="font-serif font-bold text-xl text-umber">特色活動與周邊順遊</h3>
+          </div>
+          <p id="detailActivityDesc" class="text-sm sm:text-base opacity-85 mb-4 leading-relaxed"></p>
+          <div id="detailNearbyTags" class="flex flex-wrap gap-2 mb-5"></div>
+          <div class="p-4 rounded-xl bg-paperDark/75 border border-vintageGold/35 text-xs sm:text-sm opacity-90 leading-relaxed">
+            <strong class="text-brick">走訪小提醒：</strong><span id="detailTip"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 交通與地圖 -->
+      <div class="bg-paper rounded-2xl p-6 sm:p-8 border border-vintageGold/45 shadow-sm mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-vintageGold text-[#1E1A18] flex items-center justify-center font-serif font-bold text-sm">行</span>
+            <div>
+              <h3 class="font-serif font-bold text-xl text-umber">交通指南與互動地圖</h3>
+              <p id="detailAddress" class="text-xs sm:text-sm opacity-75"></p>
+            </div>
+          </div>
+          <a id="detailMapLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brick hover:bg-brickDark text-[#F7F3E9] text-sm font-medium shadow-sm transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            開啟 Google Maps 導航
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div id="detailTransport" class="lg:col-span-5 space-y-3"></div>
+          <div class="lg:col-span-7">
+            <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-vintageGold/45 bg-paperDark">
+              <iframe id="detailMapIframe" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="古蹟位置地圖"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部切換按鈕 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button id="bottomQuizBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-brick hover:bg-brickDark text-[#F7F3E9] font-medium text-sm sm:text-base shadow-sm transition">
+          去挑戰這座古蹟的線索題
+        </button>
+        <button id="bottomHomeBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl border border-umber/30 text-umber hover:bg-paperDark font-medium text-sm sm:text-base transition">
+          返回首頁
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 頁尾（已移除指定文字） ==================== -->
+  <footer class="mt-12 border-t border-vintageGold/40 bg-paperDark/65">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs sm:text-sm opacity-80 leading-relaxed">
+      <p class="font-serif font-bold text-umber">古蹟有型，旅行有你/妳 — History of Taichung</p>
+    </div>
+  </footer>
+
+  <!-- Toast 提示訊息框 -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-umber text-paper text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-vintageGold"></span>
+    <span id="toastMessage">已複製分享文案</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 常數與 localStorage 鍵名
+    // =========================================================================
+    const STORAGE_KEY = 'taichung_heritage_badges_v4';
+    const PREF_FONT_KEY = 'taichung_heritage_font_large';
+    const PREF_THEME_KEY = 'taichung_heritage_dark_mode';
+
+    // =========================================================================
+    // 四座台中古蹟完整資料、內嵌 SVG 與各 3 題建築線索題（共 12 題）
+    // =========================================================================
+    const SITES = [
+      {
+        id: 'prefecture-hall',
+        yearLabel: '2026',
+        timelineTitle: '臺中州廳修復重啟',
+        timelineNote: '巴洛克與新古典官署轉型文化園區',
+        name: '臺中州廳',
+        district: '西區',
+        era: '日治時期・2026 修復重啟',
+        subtitle: '理性而堅定的掌舵者',
+        shortDesc: '由森山松之助設計，融合巴洛克與新古典主義，2026 年修復重啟為文化園區。',
+        address: '臺中市西區民權路 99 號',
+        mapQuery: '臺中州廳 台中市西區民權路99號',
+        accentBg: '#EFE7DA',
+        tags: ['國定古蹟', '巴洛克與新古典', '修復重啟'],
+        intro: '臺中州廳由日本建築師森山松之助設計，融合巴洛克與新古典主義風格。曾為日治時期臺中州及戰後臺中市政府的辦公廳舍，見證臺中百年政經發展，並於 2026 年修復重啟為文化園區。',
+        highlights: [
+          '建築立面講究對稱比例，主入口配有馬薩式屋頂與華麗山牆裝飾。',
+          '廊道結合典雅的拱廊與古典柱式，展現莊嚴穩重的官署建築秩序。',
+          '由森山松之助操刀設計，是日治時期臺灣中部最重要的行政地標之一。',
+          '曾為臺中州及戰後臺中市政府所在地，2026 年修復重啟為文化園區。'
+        ],
+        activityDesc: '修復重啟後以文化展覽、建築導覽與舊城區走讀為主，非常適合搭配相鄰的臺中市役所一同漫步參觀。',
+        nearby: ['臺中市役所', '宮原眼科', '刑務所演武場'],
+        tip: '造訪前可先留意園區最新開放時間與常設展導覽時段，建議預留 60～90 分鐘欣賞立面與拱廊光影。',
+        transport: [
+          { type: '公車', text: '搭乘市區公車至「臺中州廳」或「第二市場」站，步行約 2～5 分鐘。' },
+          { type: '火車／步行', text: '自臺中火車站步行沿臺灣大道一段轉民權路，約 15～18 分鐘。' },
+          { type: '停車指引', text: '鄰近有民權路收費停車場及周邊停車格，假日建議優先使用大眾運輸。' }
+        ],
+        svg: `
+          <svg viewBox="0 0 320 200" class="w-full max-w-[300px] h-auto" aria-label="臺中州廳建築插圖">
+            <rect x="0" y="0" width="320" height="200" rx="14" fill="#EFE7DA"/>
+            <line x1="20" y1="168" x2="300" y2="168" stroke="#3B2F2F" stroke-width="2.5"/>
+            <polygon points="36,105 92,76 128,76 128,105" fill="#524640"/>
+            <polygon points="284,105 228,76 192,76 192,105" fill="#524640"/>
+            <rect x="44" y="105" width="232" height="63" fill="#F9F4EA" stroke="#3B2F2F" stroke-width="2"/>
+            <polygon points="118,86 160,44 202,86" fill="#463C38"/>
+            <rect x="132" y="86" width="56" height="82" fill="#FFFDF8" stroke="#3B2F2F" stroke-width="2"/>
+            <path d="M138 66 Q160 52 182 66" fill="none" stroke="#C69C6D" stroke-width="2.5"/>
+            <path d="M148 168 v-24 a12 12 0 0 1 24 0 v24 z" fill="#9E4738"/>
+            <rect x="143" y="98" width="12" height="20" rx="6" fill="#3D5A45" opacity="0.85"/>
+            <rect x="165" y="98" width="12" height="20" rx="6" fill="#3D5A45" opacity="0.85"/>
+            <g fill="#C69C6D" opacity="0.85">
+              <rect x="60" y="118" width="10" height="18" rx="5"/>
+              <rect x="80" y="118" width="10" height="18" rx="5"/>
+              <rect x="100" y="118" width="10" height="18" rx="5"/>
+              <rect x="210" y="118" width="10" height="18" rx="5"/>
+              <rect x="230" y="118" width="10" height="18" rx="5"/>
+              <rect x="250" y="118" width="10" height="18" rx="5"/>
+            </g>
+            <g fill="#3D5A45" opacity="0.65">
+              <rect x="60" y="144" width="10" height="18" rx="2"/>
+              <rect x="80" y="144" width="10" height="18" rx="2"/>
+              <rect x="100" y="144" width="10" height="18" rx="2"/>
+              <rect x="210" y="144" width="10" height="18" rx="2"/>
+              <rect x="230" y="144" width="10" height="18" rx="2"/>
+              <rect x="250" y="144" width="10" height="18" rx="2"/>
+            </g>
+            <circle cx="160" cy="36" r="4" fill="#C69C6D"/>
+            <text x="160" y="188" text-anchor="middle" font-size="11" fill="#9E4738" font-family="Noto Serif TC, serif" letter-spacing="2">TAICHUNG PREFECTURAL HALL</text>
+          </svg>
+        `,
+        questions: [
+          {
+            clue: '現場觀察｜立面與屋頂',
+            question: '站在臺中州廳正面抬頭觀察，最能凸顯其官署氣勢的立面與屋頂設計是下列哪一項？',
+            options: ['不規則斜角鐵皮屋頂', '對稱立面與馬薩式屋頂／華麗山牆', '玻璃帷幕與流線型鋼架', '傳統閩南燕尾紅瓦'],
+            answer: 1,
+            explanation: '臺中州廳正面採嚴謹的對稱立面，中央主入口上方配有經典的馬薩式屋頂與巴洛克式山牆裝飾。'
+          },
+          {
+            clue: '歷史背景｜建築師',
+            question: '臺中州廳是由哪一位活躍於日治時期的建築師所設計？',
+            options: ['辰野金吾', '貝聿銘', '伊東豐雄', '森山松之助'],
+            answer: 3,
+            explanation: '臺中州廳由森山松之助設計，融合巴洛克與新古典主義風格，成為中部經典官署建築。'
+          },
+          {
+            clue: '當代活化｜修復重啟',
+            question: '臺中州廳歷經修復工程後，於 2026 年以什麼新身分重新開放？',
+            options: ['文化園區', '高速公路休息站', '大型物流倉庫', '傳統魚市場'],
+            answer: 0,
+            explanation: '2026 年臺中州廳修復重啟為文化園區，讓市民與旅人能走入歷史空間體驗展覽與建築美學。'
+          }
+        ]
+      },
+      {
+        id: 'old-station',
+        yearLabel: '1917',
+        timelineTitle: '舊臺中火車站',
+        timelineNote: '紅磚辰野式鐘樓見證鐵道起飛',
+        name: '舊臺中火車站',
+        district: '中區',
+        era: '1917 年（大正 6 年）',
+        subtitle: '自由不羈的追夢者',
+        shortDesc: '紅磚搭配白色飾帶的「辰野式」國定古蹟，中央設有高聳鐘樓，已轉型為鐵道文化園區。',
+        address: '臺中市中區臺灣大道一段 1 號',
+        mapQuery: '臺中驛鐵道文化園區 舊台中火車站',
+        accentBg: '#F2E5DF',
+        tags: ['國定古蹟', '辰野式風格', '臺中驛鐵道文化園區'],
+        intro: '建於 1917 年（大正 6 年）的舊臺中火車站為國定古蹟，採紅磚搭配白色飾帶的「辰野式」風格，中央設有高聳鐘樓。2016 年鐵路高架化後光榮退役，轉型為充滿活力的臺中驛鐵道文化園區。',
+        highlights: [
+          '建於 1917 年（大正 6 年），為見證臺灣中部鐵道起飛的國定古蹟。',
+          '紅磚牆面搭配白色水平飾帶，構成極具辨識度的「辰野式」風格。',
+          '中央設有高聳鐘樓與圓形鐘面，是老臺中人心中的經典地標。',
+          '2016 年鐵路高架化後退役，轉型為臺中驛鐵道文化園區並常舉辦市集與展覽。'
+        ],
+        activityDesc: '臺中驛鐵道文化園區經常舉辦懷舊火車模型展、鐵道攝影展、文創市集與實境解謎活動，適合安排在旅途起點或終點。',
+        nearby: ['宮原眼科', '綠川水岸', '第四信用合作社'],
+        tip: '傍晚點燈後，紅磚立面與舊軌月台非常適合拍照，順遊宮原眼科與綠川水岸皆在步行範圍內。',
+        transport: [
+          { type: '火車／捷運', text: '搭乘臺鐵至新「臺中車站」下車，步行約 1～2 分鐘即達舊站體。' },
+          { type: '公車', text: '多數行經中區的幹線公車皆設有「臺中車站」站點，轉乘最方便。' },
+          { type: '停車指引', text: '可利用臺中車站地下停車場，或租借 YouBike 串聯中區與西區古蹟。' }
+        ],
+        svg: `
+          <svg viewBox="0 0 320 200" class="w-full max-w-[300px] h-auto" aria-label="舊臺中火車站建築插圖">
+            <rect x="0" y="0" width="320" height="200" rx="14" fill="#F2E5DF"/>
+            <line x1="20" y1="168" x2="300" y2="168" stroke="#3B2F2F" stroke-width="2.5"/>
+            <rect x="34" y="108" width="252" height="60" fill="#9E4738" stroke="#3B2F2F" stroke-width="2"/>
+            <rect x="34" y="122" width="252" height="6" fill="#F7F3E9"/>
+            <rect x="34" y="142" width="252" height="5" fill="#F7F3E9"/>
+            <polygon points="28,108 60,88 260,88 292,108" fill="#463C38"/>
+            <rect x="130" y="54" width="60" height="114" fill="#9E4738" stroke="#3B2F2F" stroke-width="2"/>
+            <rect x="130" y="72" width="60" height="6" fill="#F7F3E9"/>
+            <rect x="130" y="108" width="60" height="6" fill="#F7F3E9"/>
+            <rect x="130" y="128" width="60" height="5" fill="#F7F3E9"/>
+            <polygon points="124,54 160,20 196,54" fill="#3D5A45" stroke="#3B2F2F" stroke-width="1.5"/>
+            <line x1="160" y1="10" x2="160" y2="20" stroke="#C69C6D" stroke-width="3"/>
+            <circle cx="160" cy="90" r="11" fill="#F7F3E9" stroke="#C69C6D" stroke-width="2.5"/>
+            <line x1="160" y1="90" x2="160" y2="83" stroke="#3B2F2F" stroke-width="2"/>
+            <line x1="160" y1="90" x2="165" y2="92" stroke="#3B2F2F" stroke-width="2"/>
+            <path d="M144 168 v-24 a16 16 0 0 1 32 0 v24 z" fill="#3B2F2F"/>
+            <g fill="#F7F3E9">
+              <rect x="52" y="116" width="14" height="22" rx="7"/>
+              <rect x="78" y="116" width="14" height="22" rx="7"/>
+              <rect x="104" y="116" width="14" height="22" rx="7"/>
+              <rect x="202" y="116" width="14" height="22" rx="7"/>
+              <rect x="228" y="116" width="14" height="22" rx="7"/>
+              <rect x="254" y="116" width="14" height="22" rx="7"/>
+            </g>
+            <text x="160" y="188" text-anchor="middle" font-size="11" fill="#9E4738" font-family="Noto Serif TC, serif" letter-spacing="2">OLD TAICHUNG STATION</text>
+          </svg>
+        `,
+        questions: [
+          {
+            clue: '現場觀察｜外觀風格',
+            question: '舊站體以「紅磚搭配白色飾帶」為最醒目的特色，這種經典風格稱為什麼？',
+            options: ['極簡清水模', '傳統三合院', '辰野式', '野獸派'],
+            answer: 2,
+            explanation: '紅磚搭配白色水平飾帶是經典的「辰野式」風格，辨識度非常高。'
+          },
+          {
+            clue: '現場觀察｜視覺焦點',
+            question: '站在車站廣場前，舊站體正中央最令人矚目的高聳建築元素是什麼？',
+            options: ['中央高聳鐘樓', '透明觀景摩天輪', '旋轉停機坪', '紅漆大牌樓'],
+            answer: 0,
+            explanation: '中央高聳鐘樓不僅是車站的視覺中心，也陪伴無數旅客確認發車時刻。'
+          },
+          {
+            clue: '歷史背景｜建站年份',
+            question: '舊臺中火車站主體建於哪一年（大正 6 年），至今已超過百年歷史？',
+            options: ['1895 年', '1945 年', '1970 年', '1917 年'],
+            answer: 3,
+            explanation: '舊臺中火車站建於 1917 年（大正 6 年），為國定古蹟，見證臺灣中部鐵路發展。'
+          }
+        ]
+      },
+      {
+        id: 'city-hall-office',
+        yearLabel: '1911',
+        timelineTitle: '臺中市役所',
+        timelineNote: '臺中首棟鋼筋混凝土歷史建築',
+        name: '臺中市役所',
+        district: '西區',
+        era: '1911 年（明治 44 年）',
+        subtitle: '浪漫細膩的生活美學家',
+        shortDesc: '臺中首棟鋼筋混凝土歷史建築，仿巴洛克西洋古典風格搭配華麗木構造圓頂。',
+        address: '臺中市西區民權路 97 號',
+        mapQuery: '臺中市役所 台中市西區民權路97號',
+        accentBg: '#E9EDE8',
+        tags: ['歷史建築', '鋼筋混凝土', '木構造圓頂'],
+        intro: '建於 1911 年（明治 44 年）的臺中市役所，是臺中首棟鋼筋混凝土歷史建築。最初為公共埤圳聯合會事務所，1920 年成為臺中市行政官署。採仿巴洛克西洋古典風格，擁有全臺少見的華麗木構造圓頂，現轉型為藝文與餐飲空間。',
+        highlights: [
+          '1911 年（明治 44 年）落成，是臺中首棟採用鋼筋混凝土構造的歷史建築。',
+          '最初為公共埤圳聯合會事務所，1920 年改制後成為臺中市行政官署。',
+          '擁有全臺少見的華麗木構造圓頂，以及仿巴洛克風格與愛奧尼克式柱頭。',
+          '與臺中州廳比鄰而立，現今活化轉型為結合藝文展覽與餐飲的美學空間。'
+        ],
+        activityDesc: '二樓空間經常舉辦當代藝文特展與設計展，一樓則結合咖啡與餐飲，適合午後放慢步調品味歷史洋樓氛圍。',
+        nearby: ['臺中州廳', '柳川水岸', '第二市場'],
+        tip: '門牌就在臺中州廳隔壁（民權路 97 號），兩座古蹟風格各異，最適合排成一趟西區古典建築小旅行。',
+        transport: [
+          { type: '公車', text: '搭乘市區公車至「臺中州廳」站下車，步行約 1 分鐘即達。' },
+          { type: '火車／步行', text: '從臺中火車站沿臺灣大道一段轉民權路步行，約 15 分鐘。' },
+          { type: '停車指引', text: '周邊設有汽機車收費格，亦可停放於鄰近民權路停車場。' }
+        ],
+        svg: `
+          <svg viewBox="0 0 320 200" class="w-full max-w-[300px] h-auto" aria-label="臺中市役所建築插圖">
+            <rect x="0" y="0" width="320" height="200" rx="14" fill="#E9EDE8"/>
+            <line x1="20" y1="168" x2="300" y2="168" stroke="#3B2F2F" stroke-width="2.5"/>
+            <rect x="46" y="108" width="228" height="60" fill="#FFFDF8" stroke="#3B2F2F" stroke-width="2"/>
+            <rect x="46" y="108" width="228" height="8" fill="#9E4738" opacity="0.85"/>
+            <rect x="116" y="92" width="88" height="76" fill="#FFFFFF" stroke="#3B2F2F" stroke-width="2"/>
+            <rect x="134" y="72" width="52" height="20" fill="#F7F3E9" stroke="#3B2F2F" stroke-width="1.8"/>
+            <path d="M132 72 Q160 22 188 72 Z" fill="#3D5A45" stroke="#3B2F2F" stroke-width="2"/>
+            <path d="M148 72 Q160 32 172 72" fill="none" stroke="#C69C6D" stroke-width="1.5"/>
+            <rect x="155" y="28" width="10" height="10" rx="5" fill="#C69C6D"/>
+            <line x1="160" y1="18" x2="160" y2="28" stroke="#C69C6D" stroke-width="2.5"/>
+            <polygon points="116,92 160,76 204,92" fill="#ECE4D2" stroke="#3B2F2F" stroke-width="1.5"/>
+            <g fill="#C69C6D" opacity="0.65">
+              <rect x="124" y="100" width="6" height="68"/>
+              <rect x="142" y="100" width="6" height="68"/>
+              <rect x="172" y="100" width="6" height="68"/>
+              <rect x="190" y="100" width="6" height="68"/>
+            </g>
+            <path d="M150 168 v-24 a10 10 0 0 1 20 0 v24 z" fill="#9E4738"/>
+            <g fill="#3D5A45" opacity="0.7">
+              <rect x="64" y="128" width="12" height="22" rx="6"/>
+              <rect x="90" y="128" width="12" height="22" rx="6"/>
+              <rect x="218" y="128" width="12" height="22" rx="6"/>
+              <rect x="244" y="128" width="12" height="22" rx="6"/>
+            </g>
+            <text x="160" y="188" text-anchor="middle" font-size="11" fill="#3D5A45" font-family="Noto Serif TC, serif" letter-spacing="2">TAICHUNG SHIYAKUSHO</text>
+          </svg>
+        `,
+        questions: [
+          {
+            clue: '歷史背景｜結構先驅',
+            question: '建於 1911 年（明治 44 年）的臺中市役所，是臺中首棟採用哪種構造的歷史建築？',
+            options: ['全玻璃鋼骨', '竹泥混合土埆', '純鋁合金', '鋼筋混凝土'],
+            answer: 3,
+            explanation: '臺中市役所是臺中首棟鋼筋混凝土歷史建築，見證現代營建工法傳入臺灣中部。'
+          },
+          {
+            clue: '現場觀察｜屋頂亮點',
+            question: '臺中市役所最受矚目的頂部構造，擁有全臺少見的哪一項華麗設計？',
+            options: ['金色螺旋尖塔', '木構造圓頂', '露天空中花園', '玻璃金字塔頂'],
+            answer: 1,
+            explanation: '全臺少見的華麗木構造圓頂，讓臺中市役所呈現出優雅而浪漫的建築輪廓。'
+          },
+          {
+            clue: '當代活化｜順遊關係',
+            question: '臺中市役所與哪一座國定古蹟相鄰，現今已活化為藝文展覽與餐飲空間？',
+            options: ['潭子摘星山莊', '霧峰林家宮保第', '臺中州廳', '淡水紅毛城'],
+            answer: 2,
+            explanation: '臺中市役所就位於臺中州廳隔壁，如今轉型為結合藝文展覽與餐飲的美學空間。'
+          }
+        ]
+      },
+      {
+        id: 'zhaixing-villa',
+        yearLabel: '1871',
+        timelineTitle: '潭子摘星山莊',
+        timelineNote: '清代兩進多護龍四合院工藝精華',
+        name: '潭子摘星山莊',
+        district: '潭子區',
+        era: '1871 年（清同治十年）',
+        subtitle: '溫柔念舊的守護者',
+        shortDesc: '臺灣現存最完整的清代傳統民宅，兩進多護龍四合院格局，以磚雕、交趾陶、木雕與石雕聞名。',
+        address: '臺中市潭子區潭富路二段 88 號',
+        mapQuery: '摘星山莊 台中市潭子區潭富路二段88號',
+        accentBg: '#EFEAE0',
+        tags: ['市定古蹟', '清代四合院', '傳統工藝'],
+        intro: '建於 1871 年（清同治十年）的摘星山莊，是臺灣現存最完整的清代傳統民宅，由昭勇將軍林其中所建。建築採兩進多護龍的四合院格局，館內磚雕、交趾陶、木雕與石雕工藝精湛，值得細細品味。',
+        highlights: [
+          '建於 1871 年（清同治十年），由昭勇將軍林其中所建，為臺中市市定古蹟。',
+          '採「兩進多護龍」的四合院格局，空間軸線分明，展現清代大宅秩序。',
+          '磚雕、交趾陶、木雕與石雕四大傳統工藝保存完整，處處蘊含吉祥寓意。',
+          '門樓與壁面浮雕裝飾細膩，體現臺灣傳統匠師的極致美學。'
+        ],
+        activityDesc: '古厝中庭不定期舉辦傳統工藝導覽與「摘星山莊市集」，並可搭配附近的潭雅神綠園道規劃半日單車文化遊。',
+        nearby: ['潭雅神綠園道', '摘星山莊市集'],
+        tip: '摘星山莊位於潭子區，相較市中心站點距離較遠，出發前建議先確認公車班次或火車轉乘時間。',
+        transport: [
+          { type: '火車／轉乘', text: '搭乘臺鐵至「潭子站」下車，出站轉乘公車、計程車或 YouBike 約 8～12 分鐘。' },
+          { type: '公車', text: '建議先查詢往潭子方向市區公車班次，於「摘星山莊」鄰近站牌下車步行。' },
+          { type: '自行開車', text: '可由國道一號或主要幹道前往潭富路二段，園區周邊設有停車空間。' }
+        ],
+        svg: `
+          <svg viewBox="0 0 320 200" class="w-full max-w-[300px] h-auto" aria-label="潭子摘星山莊建築插圖">
+            <rect x="0" y="0" width="320" height="200" rx="14" fill="#EFEAE0"/>
+            <path d="M90 174 Q160 190 230 174 Z" fill="#3D5A45" opacity="0.28"/>
+            <line x1="20" y1="168" x2="300" y2="168" stroke="#3B2F2F" stroke-width="2.2"/>
+            <polygon points="34,122 52,102 96,102 96,122" fill="#9E4738"/>
+            <rect x="42" y="122" width="54" height="46" fill="#F9F4EA" stroke="#3B2F2F" stroke-width="1.8"/>
+            <polygon points="286,122 268,102 224,102 224,122" fill="#9E4738"/>
+            <rect x="224" y="122" width="54" height="46" fill="#F9F4EA" stroke="#3B2F2F" stroke-width="1.8"/>
+            <path d="M76 92 Q160 66 244 92 L238 110 L82 110 Z" fill="#9E4738" stroke="#3B2F2F" stroke-width="2"/>
+            <path d="M84 86 Q160 72 236 86" fill="none" stroke="#C69C6D" stroke-width="3"/>
+            <rect x="92" y="110" width="136" height="58" fill="#FFFDF8" stroke="#3B2F2F" stroke-width="2"/>
+            <rect x="138" y="124" width="44" height="44" fill="#9E4738"/>
+            <rect x="148" y="132" width="24" height="36" fill="#3B2F2F"/>
+            <circle cx="114" cy="134" r="10" fill="none" stroke="#C69C6D" stroke-width="2.5"/>
+            <circle cx="206" cy="134" r="10" fill="none" stroke="#C69C6D" stroke-width="2.5"/>
+            <g stroke="#3D5A45" stroke-width="2">
+              <line x1="60" y1="134" x2="78" y2="134"/>
+              <line x1="60" y1="142" x2="78" y2="142"/>
+              <line x1="242" y1="134" x2="260" y2="134"/>
+              <line x1="242" y1="142" x2="260" y2="142"/>
+            </g>
+            <text x="160" y="188" text-anchor="middle" font-size="11" fill="#9E4738" font-family="Noto Serif TC, serif" letter-spacing="2">ZHAIXING VILLA (1871)</text>
+          </svg>
+        `,
+        questions: [
+          {
+            clue: '歷史背景｜年代與建主',
+            question: '摘星山莊建於 1871 年（清同治十年），是由哪一位將軍所興建的清代傳統民宅？',
+            options: ['昭勇將軍林其中', '劉銘傳', '沈葆楨', '施琅'],
+            answer: 0,
+            explanation: '摘星山莊由昭勇將軍林其中所建，是臺灣現存最完整的清代傳統民宅之一。'
+          },
+          {
+            clue: '現場觀察｜空間格局',
+            question: '走進摘星山莊園區，可以看到它採用的是哪一種經典傳統建築格局？',
+            options: ['獨棟歐式洋樓', '圓形集合住宅', '兩進多護龍四合院', '現代玻璃高塔'],
+            answer: 2,
+            explanation: '摘星山莊採「兩進多護龍」的四合院格局，正身與護龍對稱排列，空間層次分明。'
+          },
+          {
+            clue: '現場觀察｜四大工藝',
+            question: '摘星山莊保存極為精湛的哪四項傳統裝飾工藝，處處可見匠師巧思？',
+            options: ['塑膠、鐵皮、水泥與鋁窗', '磚雕、交趾陶、木雕與石雕', '霓虹燈、帆布、壓克力與玻璃', '油畫、銅像、石膏與馬賽克'],
+            answer: 1,
+            explanation: '磚雕、交趾陶、木雕與石雕並稱摘星山莊最具代表性的四大傳統工藝。'
+          }
+        ]
+      }
+    ];
+
+    // 時間軸年代順序：1871 -> 1911 -> 1917 -> 2026
+    const TIMELINE_ORDER = ['zhaixing-villa', 'city-hall-office', 'old-station', 'prefecture-hall'];
+
+    // =========================================================================
+    // 狀態管理
+    // =========================================================================
+    const state = {
+      unlocked: {},
+      currentSiteId: null,
+      questionIndex: 0,
+      currentScore: 0,
+      answeredCurrent: false
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.unlocked = parsed;
+          }
+        }
+      } catch (e) {
+        state.unlocked = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.unlocked));
+      } catch (e) {}
+    }
+
+    function getCurrentSite() {
+      return SITES.find((s) => s.id === state.currentSiteId) || SITES[0];
+    }
+
+    function updateProgressBadges() {
+      const count = Object.keys(state.unlocked).length;
+      document.getElementById('navProgressCount').textContent = count;
+      document.getElementById('heroProgressText').textContent = `已解鎖徽章 ${count} / ${SITES.length}`;
+      document.getElementById('heroProgressBar').style.width = `${(count / SITES.length) * 100}%`;
+    }
+
+    // =========================================================================
+    // 偏好設定：字體大小 (A / A+) & 夜覽 / 日覽模式
+    // =========================================================================
+    function applyPreferences() {
+      try {
+        const isLarge = localStorage.getItem(PREF_FONT_KEY) === 'true';
+        const isDark = localStorage.getItem(PREF_THEME_KEY) === 'true';
+
+        document.documentElement.classList.toggle('font-large', isLarge);
+        document.getElementById('fontSizeLabel').textContent = isLarge ? 'A+' : 'A';
+        document.getElementById('fontSizeToggleBtn').setAttribute('aria-pressed', String(isLarge));
+        document.getElementById('fontSizeToggleBtn').classList.toggle('border-brick', isLarge);
+        document.getElementById('fontSizeToggleBtn').classList.toggle('text-brick', isLarge);
+
+        document.documentElement.classList.toggle('dark-mode', isDark);
+        document.getElementById('themeToggleBtn').setAttribute('aria-pressed', String(isDark));
+        document.getElementById('themeIconMoon').classList.toggle('hidden', isDark);
+        document.getElementById('themeIconSun').classList.toggle('hidden', !isDark);
+        document.getElementById('themeLabel').textContent = isDark ? '日覽' : '夜覽';
+      } catch (e) {}
+    }
+
+    function toggleFontSize() {
+      const next = !document.documentElement.classList.contains('font-large');
+      try { localStorage.setItem(PREF_FONT_KEY, String(next)); } catch (e) {}
+      applyPreferences();
+      showToast(next ? '已切換為放大字體 (A+)' : '已恢復標準字體 (A)');
+    }
+
+    function toggleTheme() {
+      const next = !document.documentElement.classList.contains('dark-mode');
+      try { localStorage.setItem(PREF_THEME_KEY, String(next)); } catch (e) {}
+      applyPreferences();
+      showToast(next ? '已開啟夜覽深色模式' : '已切換為復古日覽模式');
+    }
+
+    // =========================================================================
+    // 視圖切換與 Toast 提示
+    // =========================================================================
+    const homeView = document.getElementById('homeView');
+    const quizView = document.getElementById('quizView');
+    const detailView = document.getElementById('detailView');
+    const navHomeBtn = document.getElementById('navHomeBtn');
+
+    function showView(viewName) {
+      homeView.classList.add('hidden');
+      quizView.classList.add('hidden');
+      detailView.classList.add('hidden');
+
+      if (viewName === 'home') {
+        homeView.classList.remove('hidden');
+        navHomeBtn.classList.add('hidden');
+        navHomeBtn.classList.remove('inline-flex');
+        renderHome();
+      } else if (viewName === 'quiz') {
+        quizView.classList.remove('hidden');
+        navHomeBtn.classList.remove('hidden');
+        navHomeBtn.classList.add('inline-flex');
+      } else if (viewName === 'detail') {
+        detailView.classList.remove('hidden');
+        navHomeBtn.classList.remove('hidden');
+        navHomeBtn.classList.add('inline-flex');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // 一鍵複製分享文案（Clipboard API + execCommand 雙重備援）
+    function copyShareText(site, isFromSummary) {
+      const best = state.unlocked[site.id];
+      const text = best !== undefined
+        ? `我在《古蹟有型，旅行有你/妳》完成了【${site.name}】3題建築線索挑戰（最佳得分 ${best}/3），解鎖專屬徽章！一起來探索台中古蹟吧：${window.location.href}`
+        : `推薦你逛逛《古蹟有型，旅行有你/妳》裡的【${site.name}】導覽與交通地圖！一起來探索台中古蹟吧：${window.location.href}`;
+
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(isFromSummary ? '已複製挑戰成果分享文案！' : '已複製古蹟導覽分享文案！');
+        } catch (err) {
+          showToast('無法自動複製，請手動複製網址分享');
+        }
+        document.body.removeChild(textarea);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(isFromSummary ? '已複製挑戰成果分享文案！' : '已複製古蹟導覽分享文案！'))
+          .catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // =========================================================================
+    // 渲染首頁：4 張古蹟卡片 + 歷史時間軸
+    // =========================================================================
+    function renderHome() {
+      updateProgressBadges();
+      const grid = document.getElementById('sitesGrid');
+      grid.innerHTML = '';
+
+      SITES.forEach((site) => {
+        const isUnlocked = Object.prototype.hasOwnProperty.call(state.unlocked, site.id);
+        const bestScore = state.unlocked[site.id];
+
+        const card = document.createElement('article');
+        card.className = 'site-card bg-paper rounded-2xl border border-vintageGold/45 overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="svg-stage relative p-5 flex items-center justify-center border-b border-vintageGold/25" style="background-color:${site.accentBg}">
+            ${site.svg}
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#F7F3E9]/95 border border-vintageGold/40 text-[11px] font-bold text-[#3B2F2F]">
+              ${site.district}
+            </span>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+              isUnlocked
+                ? 'bg-[#3D5A45] text-[#F7F3E9] shadow-sm'
+                : 'bg-[#F7F3E9]/90 text-[#3B2F2F]/75 border border-[#3B2F2F]/20'
+            }">
+              ${isUnlocked ? `徽章已解鎖・最佳 ${bestScore}/3` : '徽章未解鎖'}
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="text-xs font-medium text-vintageGold tracking-wide mb-1">${site.era}</div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-umber mb-1">${site.name}</h3>
+            <p class="font-serif text-xs sm:text-sm text-brick font-medium mb-2.5">${site.subtitle}</p>
+            <p class="text-sm opacity-85 leading-relaxed flex-1 mb-5">${site.shortDesc}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-auto">
+              <button type="button" data-action="quiz" data-site="${site.id}"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brick hover:bg-brickDark text-[#F7F3E9] text-sm font-medium shadow-sm transition">
+                開始挑戰
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+              <button type="button" data-action="detail" data-site="${site.id}"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-sage/60 text-sage hover:bg-sage hover:text-[#F7F3E9] text-sm font-medium transition">
+                直接看資訊
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('button[data-action="quiz"]').forEach((btn) => {
+        btn.addEventListener('click', () => startQuiz(btn.dataset.site));
+      });
+      grid.querySelectorAll('button[data-action="detail"]').forEach((btn) => {
+        btn.addEventListener('click', () => openDetail(btn.dataset.site));
+      });
+
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = '';
+
+      TIMELINE_ORDER.forEach((siteId) => {
+        const site = SITES.find((s) => s.id === siteId);
+        if (!site) return;
+
+        const nodeBtn = document.createElement('button');
+        nodeBtn.type = 'button';
+        nodeBtn.className = 'timeline-node text-left flex md:flex-col items-start md:items-center gap-4 md:gap-3 p-4 rounded-xl bg-paperDark/65 border border-vintageGold/40 focus:outline-none focus:ring-2 focus:ring-brick/50';
+        nodeBtn.innerHTML = `
+          <span class="w-12 h-12 rounded-full bg-brick text-[#F7F3E9] font-serif font-bold text-sm flex items-center justify-center shrink-0 shadow-sm border-2 border-paper">
+            ${site.yearLabel}
+          </span>
+          <div class="md:text-center">
+            <div class="font-serif font-bold text-base text-umber mb-1">${site.timelineTitle}</div>
+            <p class="text-xs opacity-75 leading-relaxed mb-2">${site.timelineNote}</p>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-sage">
+              查看導覽 →
+            </span>
+          </div>
+        `;
+        nodeBtn.addEventListener('click', () => openDetail(site.id));
+        container.appendChild(nodeBtn);
+      });
+    }
+
+    // =========================================================================
+    // 單站 5 題建築線索挑戰邏輯
+    // =========================================================================
+    function startQuiz(siteId) {
+      state.currentSiteId = siteId;
+      state.questionIndex = 0;
+      state.currentScore = 0;
+      state.answeredCurrent = false;
+
+      document.getElementById('quizCard').classList.remove('hidden');
+      document.getElementById('quizSummaryCard').classList.add('hidden');
+      renderQuestion();
+      showView('quiz');
+    }
+
+    function renderQuestion() {
+      const site = getCurrentSite();
+      const q = site.questions[state.questionIndex];
+      const total = site.questions.length;
+      state.answeredCurrent = false;
+
+      document.getElementById('quizSiteTitle').textContent = site.name;
+      document.getElementById('quizStepBadge').textContent = `第 ${state.questionIndex + 1} / ${total} 題`;
+      document.getElementById('quizProgressBar').style.width = `${((state.questionIndex + 1) / total) * 100}%`;
+      document.getElementById('quizClueTag').textContent = q.clue;
+      document.getElementById('quizQuestionText').textContent = q.question;
+
+      const optionsEl = document.getElementById('quizOptions');
+      optionsEl.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn w-full text-left flex items-center gap-3 p-4 rounded-xl border border-vintageGold/45 bg-paper text-umber text-sm sm:text-base font-medium';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-full border border-umber/25 bg-paperDark flex items-center justify-center text-xs font-bold shrink-0">${labels[idx]}</span>
+          <span class="flex-1">${optText}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        optionsEl.appendChild(btn);
+      });
+
+      document.getElementById('quizFeedback').classList.add('hidden');
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.classList.add('hidden');
+      nextBtn.classList.remove('inline-flex');
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const site = getCurrentSite();
+      const q = site.questions[state.questionIndex];
+      const isCorrect = selectedIdx === q.answer;
+      if (isCorrect) state.currentScore += 1;
+
+      document.querySelectorAll('#quizOptions .option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.remove('border-vintageGold/45', 'bg-paper');
+          btn.classList.add('bg-sageLight', 'border-sage', 'text-sage', 'font-bold');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('border-vintageGold/45', 'bg-paper');
+          btn.classList.add('bg-brickLight', 'border-brick', 'text-brick');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      const feedback = document.getElementById('quizFeedback');
+      const icon = document.getElementById('feedbackIcon');
+      const title = document.getElementById('feedbackTitle');
+      const text = document.getElementById('feedbackText');
+
+      feedback.classList.remove('hidden', 'bg-sageLight', 'border-sage/40', 'bg-brickLight', 'border-brick/40');
+      if (isCorrect) {
+        feedback.classList.add('bg-sageLight', 'border-sage/40');
+        icon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[#F7F3E9] font-bold text-sm mt-0.5 bg-sage';
+        icon.textContent = '✓';
+        title.textContent = '答對了！觀察力很敏銳';
+        title.className = 'font-serif font-bold text-base mb-1 text-sage';
+      } else {
+        feedback.classList.add('bg-brickLight', 'border-brick/40');
+        icon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[#F7F3E9] font-bold text-sm mt-0.5 bg-brick';
+        icon.textContent = '!';
+        title.textContent = `再記一下：正確答案是「${q.options[q.answer]}」`;
+        title.className = 'font-serif font-bold text-base mb-1 text-brick';
+      }
+      text.textContent = q.explanation;
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      const isLast = state.questionIndex === site.questions.length - 1;
+      document.getElementById('quizNextBtnText').textContent = isLast ? '查看挑戰結果' : '下一題';
+      nextBtn.classList.remove('hidden');
+      nextBtn.classList.add('inline-flex');
+    }
+
+    function showQuizSummary() {
+      const site = getCurrentSite();
+      const score = state.currentScore;
+      const total = site.questions.length;
+
+      const prevBest = state.unlocked[site.id];
+      if (prevBest === undefined || score > prevBest) {
+        state.unlocked[site.id] = score;
+        saveProgress();
+      }
+      updateProgressBadges();
+
+      let rank = '建築探索旅人';
+      let desc = '你已完成 3 道線索挑戰並獲得專屬徽章！歡迎接著查看詳細導覽與地圖，實地走訪感受歷史氛圍。';
+      if (score === total) {
+        rank = '滿分！台中古蹟觀察大師';
+        desc = '太厲害了！3 題全數答對，你對這座古蹟的建築細節與歷史脈絡瞭若指掌。';
+      } else if (score === 2) {
+        rank = '古蹟解謎好手';
+        desc = '表現非常出色！你已經掌握大多數建築特色與背景故事，歡迎點進詳細導覽再複習細節。';
+      }
+
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('quizSummaryCard').classList.remove('hidden');
+      document.getElementById('summarySiteName').textContent = site.name;
+      document.getElementById('summaryRankText').textContent = rank;
+      document.getElementById('summaryScore').textContent = score;
+      document.getElementById('summaryDesc').textContent = desc;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 渲染詳細資訊與交通地圖視圖
+    // =========================================================================
+    function openDetail(siteId) {
+      state.currentSiteId = siteId;
+      const site = getCurrentSite();
+      const isUnlocked = Object.prototype.hasOwnProperty.call(state.unlocked, site.id);
+      const bestScore = state.unlocked[site.id];
+
+      const artwork = document.getElementById('detailArtwork');
+      artwork.style.backgroundColor = site.accentBg;
+      artwork.innerHTML = site.svg;
+
+      const badgeStatus = document.getElementById('detailBadgeStatus');
+      if (isUnlocked) {
+        badgeStatus.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sage text-[#F7F3E9]';
+        badgeStatus.textContent = `徽章已解鎖・最佳 ${bestScore}/3`;
+      } else {
+        badgeStatus.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-paperDark border border-umber/20 text-umber opacity-80';
+        badgeStatus.textContent = '自由閱讀中（尚未挑戰徽章）';
+      }
+
+      document.getElementById('detailEraBadge').textContent = `${site.district}｜${site.era}`;
+      document.getElementById('detailTitle').textContent = site.name;
+      document.getElementById('detailSubtitle').textContent = site.subtitle;
+      document.getElementById('detailIntro').textContent = site.intro;
+
+      document.getElementById('detailTags').innerHTML = site.tags
+        .map((t) => `<span class="px-3 py-1 rounded-full bg-paperDark border border-vintageGold/45 text-xs font-medium text-umber">${t}</span>`)
+        .join('');
+
+      document.getElementById('detailHighlights').innerHTML = site.highlights
+        .map((h) => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brick mt-2.5 shrink-0"></span><span>${h}</span></li>`)
+        .join('');
+
+      document.getElementById('detailActivityDesc').textContent = site.activityDesc;
+      document.getElementById('detailNearbyTags').innerHTML = site.nearby
+        .map((n) => `<span class="px-3 py-1 rounded-full bg-sageLight text-sage border border-sage/25 text-xs font-medium"># ${n}</span>`)
+        .join('');
+      document.getElementById('detailTip').textContent = site.tip;
+
+      document.getElementById('detailAddress').textContent = `地址：${site.address}`;
+      document.getElementById('detailMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
+      document.getElementById('detailMapIframe').src = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+
+      document.getElementById('detailTransport').innerHTML = site.transport
+        .map((item) => `
+          <div class="p-4 rounded-xl bg-paperDark/65 border border-vintageGold/35">
+            <div class="text-xs font-bold text-brick tracking-wider mb-1">${item.type}</div>
+            <p class="text-sm opacity-90 leading-relaxed">${item.text}</p>
+          </div>`
+        )
+        .join('');
+
+      showView('detail');
+    }
+
+    // =========================================================================
+    // 純前端 Web Audio API 復古音樂盒循環輕音樂
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let bgmTimer = null;
+    let isBgmPlaying = false;
+    let bgmStep = 0;
+
+    const BGM_MELODY = [
+      523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 523.25,
+      440.00, 0, 523.25, 659.25, 523.25, 0, 392.00, 0,
+      349.23, 0, 440.00, 523.25, 440.00, 0, 392.00, 329.63,
+      293.66, 0, 392.00, 493.88, 392.00, 0, 0, 0
+    ];
+    const BGM_BASS = [261.63, 220.00, 174.61, 196.00];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+      return true;
+    }
+
+    function playNote(freq, startTime, duration, volume, type = 'sine') {
+      if (!audioCtx || !masterGain || freq <= 0) return;
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      env.gain.setValueAtTime(0.0001, startTime);
+      env.gain.exponentialRampToValueAtTime(volume, startTime + 0.04);
+      env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(env);
+      env.connect(masterGain);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    function startBgmLoop() {
+      if (bgmTimer) return;
+      const playStep = () => {
+        if (!audioCtx || !isBgmPlaying) return;
+        const now = audioCtx.currentTime;
+        const melodyFreq = BGM_MELODY[bgmStep % BGM_MELODY.length];
+        if (melodyFreq > 0) {
+          playNote(melodyFreq, now, 1.35, 0.14, 'sine');
+          playNote(melodyFreq * 2, now, 0.85, 0.025, 'triangle');
+        }
+        if (bgmStep % 8 === 0) {
+          const bassIdx = Math.floor(bgmStep / 8) % BGM_BASS.length;
+          playNote(BGM_BASS[bassIdx], now, 3.2, 0.09, 'sine');
+        }
+        bgmStep = (bgmStep + 1) % BGM_MELODY.length;
+      };
+      playStep();
+      bgmTimer = setInterval(playStep, 460);
+    }
+
+    function updateBgmUI() {
+      const btn = document.getElementById('bgmToggleBtn');
+      const iconOff = document.getElementById('bgmIconOff');
+      const iconOn = document.getElementById('bgmIconOn');
+      const label = document.getElementById('bgmLabel');
+      btn.setAttribute('aria-pressed', String(isBgmPlaying));
+      iconOff.classList.toggle('hidden', isBgmPlaying);
+      iconOn.classList.toggle('hidden', !isBgmPlaying);
+      label.textContent = isBgmPlaying ? '播放中' : '音樂';
+      btn.classList.toggle('border-brick', isBgmPlaying);
+      btn.classList.toggle('text-brick', isBgmPlaying);
+    }
+
+    function toggleBgm() {
+      if (!initAudio()) {
+        showToast('此瀏覽器不支援背景音樂播放');
+        return;
+      }
+      if (!isBgmPlaying) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isBgmPlaying = true;
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.45, now + 0.8);
+        startBgmLoop();
+        showToast('已開啟復古背景音樂');
+      } else {
+        isBgmPlaying = false;
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+        showToast('已關閉背景音樂');
+      }
+      updateBgmUI();
+    }
+
+    // =========================================================================
+    // 完整綁定所有按鈕事件（確保每顆按鍵皆有效運作）
+    // =========================================================================
+    document.getElementById('brandHomeBtn').addEventListener('click', () => showView('home'));
+    document.getElementById('navHomeBtn').addEventListener('click', () => showView('home'));
+    document.getElementById('bgmToggleBtn').addEventListener('click', toggleBgm);
+    document.getElementById('fontSizeToggleBtn').addEventListener('click', toggleFontSize);
+    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state.unlocked = {};
+      saveProgress();
+      renderHome();
+      showToast('已重置所有徽章紀錄');
+    });
+
+    // 挑戰頁按鈕
+    document.getElementById('quizBackHomeBtn').addEventListener('click', () => showView('home'));
+    document.getElementById('quizSkipToDetailBtn').addEventListener('click', () => openDetail(state.currentSiteId));
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      const site = getCurrentSite();
+      if (state.questionIndex < site.questions.length - 1) {
+        state.questionIndex += 1;
+        renderQuestion();
+      } else {
+        showQuizSummary();
+      }
+    });
+
+    // 挑戰結算頁按鈕
+    document.getElementById('summaryViewDetailBtn').addEventListener('click', () => openDetail(state.currentSiteId));
+    document.getElementById('summaryRetryBtn').addEventListener('click', () => startQuiz(state.currentSiteId));
+    document.getElementById('summaryShareBtn').addEventListener('click', () => copyShareText(getCurrentSite(), true));
+    document.getElementById('summaryHomeBtn').addEventListener('click', () => showView('home'));
+
+    // 詳細資訊頁按鈕
+    document.getElementById('detailBackHomeBtn').addEventListener('click', () => showView('home'));
+    document.getElementById('detailStartQuizBtn').addEventListener('click', () => startQuiz(state.currentSiteId));
+    document.getElementById('detailShareBtn').addEventListener('click', () => copyShareText(getCurrentSite(), false));
+    document.getElementById('bottomQuizBtn').addEventListener('click', () => startQuiz(state.currentSiteId));
+    document.getElementById('bottomHomeBtn').addEventListener('click', () => showView('home'));
+
+    // 初始化
+    applyPreferences();
+    loadProgress();
+    renderHome();
+  </script>
+</body>
+</html>
